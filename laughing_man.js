@@ -31,8 +31,14 @@ function getRandomColor() {
     return `rgb(${r}, ${g}, ${b})`;
 }
 
-Array.from(box.children).forEach(
-    (element) => {
+Array.from(box.children).forEach((element) => {
+    // Swap to Orochimaru.jpg on mouseover, revert on mouseout
+    element.addEventListener("mouseover", () => {
+        element.src = "Orochimaru.jpg";
+    });
+    element.addEventListener("mouseout", () => {
+        element.src = "laughing_man.jpg";
+    });
         let dx= SPEED * (Math.random() *2-1);
         let dy= SPEED * (Math.random() *2-1)
         let x = parseInt(element.style.left);
