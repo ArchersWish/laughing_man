@@ -1,9 +1,8 @@
-const SQUARE_COUNT = 3;
+const SQUARE_COUNT = 25;
 const TIMER_SPEED = 10;
 const SPEED = 2;
 //First Square
 const firstSquare = document.querySelector("#square");
-
 firstSquare.style.left = "225px"; //width/2 - boxwidth/2
 firstSquare.style.top = "175px"; 
 
@@ -34,7 +33,12 @@ function getRandomColor() {
 Array.from(box.children).forEach((element) => {
     // Swap to Orochimaru.jpg on mouseover, revert on mouseout
     element.addEventListener("mouseover", () => {
-        element.src = "Orochimaru.jpg";
+        // Created if statement to change background color of first square instead of changing image
+        if (element.id === "square") {
+            element.style.backgroundColor = getRandomColor();
+        } else {
+            element.src = "Orochimaru.jpg";
+        }
     });
     element.addEventListener("mouseout", () => {
         element.src = "laughing_man.jpg";
