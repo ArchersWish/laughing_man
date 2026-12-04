@@ -23,6 +23,14 @@ for(let i = 0; i < SQUARE_COUNT; i++) {
     box.appendChild(square);
 }
 
+// generate a random RGB color
+function getRandomColor() {
+    let r = Math.floor(Math.random() * 256);
+    let g = Math.floor(Math.random() * 256);
+    let b = Math.floor(Math.random() * 256);
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
 Array.from(box.children).forEach(
     (element) => {
         let dx= SPEED * (Math.random() *2-1);
@@ -32,9 +40,13 @@ Array.from(box.children).forEach(
         setInterval (()=>{
             if(x<=0 || x >= 450){
                 dx *=-1;
+                // changes border color when it hits left or right wall
+                element.style.borderColor = getRandomColor();
             }
             if(y<=0 || y>=350){
                 dy*=-1;
+                // changes border color when it hits top or bottom wall
+                element.style.borderColor = getRandomColor();
             }
                 x=x+dx;
                 y=y+dy;
